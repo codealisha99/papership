@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "papership-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-02-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "APP_URL": "https://papership.today",
+    "CORS_ORIGINS": "https://papership.today,https://www.papership.today,http://localhost:3000",
+    "TRADE_RETENTION_DAYS": "1",
+    "INITIAL_BALANCE_USD": "5000"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MARKET_COORDINATOR",
+        "class_name": "MarketCoordinatorDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_classes": ["MarketCoordinatorDO"]
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/1 * * * *",
+      "0 */8 * * *"
+    ]
+  }
+}
